@@ -1,0 +1,24 @@
+{
+  "capturedAt": "2026-12-23",
+  "source": "./build/engine/flux-sim --benchmark --particles 65536 --steps 300",
+  "environment": "GitHub Codespaces, Linux x86_64, AMD EPYC 7763 (2 vCPU), GCC 13.3.0, Release build",
+  "note": "Static snapshot from a real engine benchmark run. The Studio does not call the C++ engine.",
+  "simulation": {
+    "particleCount": 65536,
+    "seed": 1337,
+    "deltaTime": 0.016666666666666666,
+    "boundsWidth": 1.0,
+    "boundsHeight": 1.0,
+    "minSpeed": 0.05,
+    "maxSpeed": 0.5,
+    "particleRadius": 0.005
+  },
+  "benchmark": {
+    "steps": 300,
+    "warmupSteps": 30,
+    "repetitions": 3,
+    "bestWallTimeSeconds": 0.049011,
+    "stepsPerSecond": 6121.076984,
+    "particleUpdatesPerSecond": 401150901.217386
+  }
+}
