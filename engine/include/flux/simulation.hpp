@@ -1,6 +1,7 @@
 #pragma once
 
 #include "flux/particle.hpp"
+#include "flux/storage.hpp"
 
 #include <cstddef>
 #include <cstdint>
@@ -19,6 +20,10 @@ struct SimulationConfig {
     double minSpeed{0.05};
     double maxSpeed{0.5};
     double particleRadius{0.005};
+    /// Used by SimulationEngine. Simulation is the AoS single-thread reference.
+    ParticleLayout layout{ParticleLayout::AoS};
+    /// Total worker threads including the calling thread. Used by SimulationEngine.
+    std::size_t threadCount{1};
 };
 
 /// Throws std::invalid_argument when the configuration is not usable.
@@ -33,13 +38,17 @@ void reflectAxis(double& position,
                  double high,
                  double deltaTime);
 
-/// Deterministic particle simulation.
+/// Deterministic particle simulation: the single-threaded AoS reference.
 ///
 /// The same configuration always produces the same initial state and the
 /// same sequence of states. Random input comes from std::mt19937 only, so
 /// results do not depend on library floating-point distributions.
+///
+/// Use SimulationEngine for SoA storage or multiple worker threads.
 class Simulation {
 public:
+    /// Throws std::invalid_argument for an invalid configuration, and also if
+    /// layout is not AoS or threadCount is not 1.
     explicit Simulation(SimulationConfig config);
 
     /// Recreate the initial state from the configured seed and reset stepCount.

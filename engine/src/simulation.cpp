@@ -53,6 +53,15 @@ void validateConfig(const SimulationConfig& config) {
         config.boundsHeight <= 2.0 * config.particleRadius) {
         throw std::invalid_argument("bounds must be larger than 2 * particleRadius");
     }
+    if (config.layout != ParticleLayout::AoS && config.layout != ParticleLayout::SoA) {
+        throw std::invalid_argument("layout must be AoS or SoA");
+    }
+    if (config.threadCount == 0) {
+        throw std::invalid_argument("threadCount must be at least 1");
+    }
+    if (config.threadCount > 1024) {
+        throw std::invalid_argument("threadCount must be at most 1024");
+    }
 }
 
 void reflectAxis(double& position,
@@ -90,6 +99,10 @@ void reflectAxis(double& position,
 
 Simulation::Simulation(SimulationConfig config) : config_(config) {
     validateConfig(config_);
+    if (config_.layout != ParticleLayout::AoS || config_.threadCount != 1) {
+        throw std::invalid_argument(
+            "Simulation is the single-threaded AoS reference; use SimulationEngine");
+    }
     initialize();
 }
 

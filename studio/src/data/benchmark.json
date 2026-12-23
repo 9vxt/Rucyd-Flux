@@ -1,24 +1,151 @@
 {
-  "capturedAt": "2026-12-23",
-  "source": "./build/engine/flux-sim --benchmark --particles 65536 --steps 300",
-  "environment": "GitHub Codespaces, Linux x86_64, AMD EPYC 7763 (2 vCPU), GCC 13.3.0, Release build",
-  "note": "Static snapshot from a real engine benchmark run. The Studio does not call the C++ engine.",
-  "simulation": {
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-23T07:50:09",
+  "command": "./build/engine/flux-sim --benchmark-all --particles 65536 --steps 300 --repetitions 5 --history 3 --json",
+  "note": "Static snapshot captured by flux-sim from real engine runs. The Studio reads this file; it does not run the engine.",
+  "environment": {
+    "os": "Linux x86_64",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "compiler": "GCC 13.3.0",
+    "buildType": "Release",
+    "hardwareThreads": 2
+  },
+  "configuration": {
     "particleCount": 65536,
     "seed": 1337,
     "deltaTime": 0.016666666666666666,
-    "boundsWidth": 1.0,
-    "boundsHeight": 1.0,
-    "minSpeed": 0.05,
+    "boundsWidth": 1,
+    "boundsHeight": 1,
+    "minSpeed": 0.050000000000000003,
     "maxSpeed": 0.5,
-    "particleRadius": 0.005
-  },
-  "benchmark": {
+    "particleRadius": 0.0050000000000000001,
     "steps": 300,
     "warmupSteps": 30,
-    "repetitions": 3,
-    "bestWallTimeSeconds": 0.049011,
-    "stepsPerSecond": 6121.076984,
-    "particleUpdatesPerSecond": 401150901.217386
-  }
+    "repetitions": 5,
+    "defaultLayout": "AoS",
+    "defaultThreadCount": 1,
+    "spatialCellSize": 0.050000000000000003,
+    "spatialQueryCount": 5000,
+    "spatialQueryRadius": 0.050000000000000003
+  },
+  "benchmarks": [
+    {
+      "id": "aos-1",
+      "layout": "AoS",
+      "threadCount": 1,
+      "particleCount": 65536,
+      "steps": 300,
+      "warmupSteps": 30,
+      "repetitions": 5,
+      "memoryBytes": 2097152,
+      "memoryBytesPerParticle": 32,
+      "bestWallTimeSeconds": 0.10496455,
+      "medianWallTimeSeconds": 0.109580676,
+      "meanWallTimeSeconds": 0.1119871848,
+      "stdDevWallTimeSeconds": 0.0075904922278979192,
+      "minWallTimeSeconds": 0.10496455,
+      "maxWallTimeSeconds": 0.12279992000000001,
+      "stepsPerSecond": 2737.7089734325054,
+      "particleUpdatesPerSecond": 179418495.28287268,
+      "stateChecksum": 65618.929982441827
+    },
+    {
+      "id": "aos-2",
+      "layout": "AoS",
+      "threadCount": 2,
+      "particleCount": 65536,
+      "steps": 300,
+      "warmupSteps": 30,
+      "repetitions": 5,
+      "memoryBytes": 2097152,
+      "memoryBytesPerParticle": 32,
+      "bestWallTimeSeconds": 0.119686851,
+      "medianWallTimeSeconds": 0.13135382000000001,
+      "meanWallTimeSeconds": 0.14242503140000001,
+      "stdDevWallTimeSeconds": 0.02450217045839382,
+      "minWallTimeSeconds": 0.119686851,
+      "maxWallTimeSeconds": 0.17456173999999999,
+      "stepsPerSecond": 2283.9076929776384,
+      "particleUpdatesPerSecond": 149678174.56698251,
+      "stateChecksum": 65618.929982441827
+    },
+    {
+      "id": "soa-1",
+      "layout": "SoA",
+      "threadCount": 1,
+      "particleCount": 65536,
+      "steps": 300,
+      "warmupSteps": 30,
+      "repetitions": 5,
+      "memoryBytes": 2097152,
+      "memoryBytesPerParticle": 32,
+      "bestWallTimeSeconds": 0.098706531,
+      "medianWallTimeSeconds": 0.108240616,
+      "meanWallTimeSeconds": 0.11621105179999999,
+      "stdDevWallTimeSeconds": 0.017520315869653823,
+      "minWallTimeSeconds": 0.098706531,
+      "maxWallTimeSeconds": 0.14277225299999999,
+      "stepsPerSecond": 2771.6028519275983,
+      "particleUpdatesPerSecond": 181639764.50392708,
+      "stateChecksum": 65618.929982441827
+    },
+    {
+      "id": "soa-2",
+      "layout": "SoA",
+      "threadCount": 2,
+      "particleCount": 65536,
+      "steps": 300,
+      "warmupSteps": 30,
+      "repetitions": 5,
+      "memoryBytes": 2097152,
+      "memoryBytesPerParticle": 32,
+      "bestWallTimeSeconds": 0.11233188299999999,
+      "medianWallTimeSeconds": 0.13080256100000001,
+      "meanWallTimeSeconds": 0.1295196066,
+      "stdDevWallTimeSeconds": 0.014714611526773155,
+      "minWallTimeSeconds": 0.11233188299999999,
+      "maxWallTimeSeconds": 0.15113138300000001,
+      "stepsPerSecond": 2293.5330753959779,
+      "particleUpdatesPerSecond": 150308983.62915081,
+      "stateChecksum": 65618.929982441827
+    }
+  ],
+  "spatial": {
+    "particleCount": 65536,
+    "queryCount": 5000,
+    "cellSize": 0.050000000000000003,
+    "queryRadius": 0.050000000000000003,
+    "gridBuildSeconds": 0.0017838000000000001,
+    "bruteForceSeconds": 0.40814069400000003,
+    "gridSeconds": 0.10500112,
+    "gridSpeedup": 3.887012767101913,
+    "totalMatches": 24811440,
+    "resultsMatchBruteForce": true
+  },
+  "history": [
+    {
+      "capturedAt": "2026-12-23T07:50:09",
+      "layout": "AoS",
+      "threadCount": 1,
+      "medianWallTimeSeconds": 0.10893594500000001,
+      "stepsPerSecond": 2753.9119433902188,
+      "particleUpdatesPerSecond": 180480373.12202138
+    },
+    {
+      "capturedAt": "2026-12-23T07:50:09",
+      "layout": "AoS",
+      "threadCount": 1,
+      "medianWallTimeSeconds": 0.103834122,
+      "stepsPerSecond": 2889.2236407604041,
+      "particleUpdatesPerSecond": 189348160.52087384
+    },
+    {
+      "capturedAt": "2026-12-23T07:50:09",
+      "layout": "AoS",
+      "threadCount": 1,
+      "medianWallTimeSeconds": 0.14617850900000001,
+      "stepsPerSecond": 2052.2852644501936,
+      "particleUpdatesPerSecond": 134498567.09100789
+    }
+  ]
 }

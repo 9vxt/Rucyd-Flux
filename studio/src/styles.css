@@ -205,6 +205,83 @@ code {
   overflow-wrap: anywhere;
 }
 
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+.tag-measured {
+  border: 1px solid rgba(79, 209, 197, 0.55);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-configured {
+  border: 1px solid var(--card-border);
+  background: var(--bg-soft);
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--muted);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(36, 50, 77, 0.65);
+  white-space: nowrap;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.cell-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.bar-track {
+  position: relative;
+  flex: 1;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg-soft);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
 .footer {
   margin-top: 36px;
   padding-top: 18px;

@@ -28,7 +28,29 @@ jobs:
 
       - name: Smoke test CLI
         shell: bash
-        run: ./build/engine/flux-sim --particles 64 --steps 10
+        run: |
+          ./build/engine/flux-sim --particles 64 --steps 10
+          ./build/engine/flux-sim --layout soa --threads 2 --particles 64 --steps 10
+          ./build/engine/flux-sim --benchmark --particles 1024 --steps 20 --repetitions 2
+          ./build/engine/flux-sim --benchmark-all --particles 1024 --steps 20 --repetitions 1 --history 1 --json > /dev/null
+
+  cpp-sanitizers:
+    name: C++ sanitizers (address,undefined)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure CMake with sanitizers
+        run: >
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DFLUX_BUILD_TESTS=ON
+          -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Run tests
+        run: ASAN_OPTIONS=detect_leaks=1 ./build/engine/tests/flux_tests
 
   studio:
     name: Studio

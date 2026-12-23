@@ -1,6 +1,9 @@
 add_executable(flux_tests
     test_main.cpp
     simulation_tests.cpp
+    simulation_engine_tests.cpp
+    storage_tests.cpp
+    spatial_grid_tests.cpp
     benchmark_tests.cpp
     renderer_tests.cpp
 )
